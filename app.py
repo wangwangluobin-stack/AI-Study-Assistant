@@ -1,5 +1,32 @@
 import streamlit as st
 
+# =========================
+# 页面配置
+# =========================
+
+st.set_page_config(
+    page_title="AI学习助手",
+    page_icon="📚",
+    layout="wide"
+)
+
+# =========================
+# 模型依赖在工具页面之后加载，允许无密钥使用。
+if st.sidebar.radio("工作区", ["学习助手", "Robin 检查工具"]) == "Robin 检查工具":
+    from robin_panel import render
+    render()
+    st.stop()
+
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).with_name(".env"))
+if not os.getenv("DEEPSEEK_API_KEY"):
+    st.title("📚 AI 学习助手")
+    st.info("在 .env 配置 DEEPSEEK_API_KEY 后可使用问答。也可在左侧选择 Robin 检查工具，无需密钥。")
+    st.stop()
+
 from deepseek_api import (
     ask_ai,
     ask_ai_with_history,
@@ -13,17 +40,6 @@ from pdf_reader import read_pdf
 from word_reader import read_word
 
 
-# =========================
-# 页面配置
-# =========================
-
-st.set_page_config(
-    page_title="AI学习助手",
-    page_icon="📚",
-    layout="wide"
-)
-
-# =========================
 # Session 初始化
 # =========================
 

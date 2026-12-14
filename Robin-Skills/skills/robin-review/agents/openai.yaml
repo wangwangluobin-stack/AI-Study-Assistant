@@ -1,0 +1,4 @@
+interface:
+  display_name: "Robin 报告与数据检查"
+  short_description: "只读核对 Word 报告修改前后的内容和图片，并检查 CSV 数据质量"
+  default_prompt: "请用 $robin-review 对比两版实验报告，检查附表数据并列出需复核的位置。"

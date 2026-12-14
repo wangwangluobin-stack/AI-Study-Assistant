@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robin-skills"
+version = "0.1.0"
+description = "Read-only DOCX and CSV checks for study reports"
+requires-python = ">=3.10"
+dependencies = ["defusedxml>=0.7.1"]
+
+[project.scripts]
+robin = "robin_skills:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/robin-review/scripts"}
+py-modules = ["robin_skills"]
